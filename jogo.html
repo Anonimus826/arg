@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>forest</title>
+<style>
+body {
+  margin: 0;
+  background: black;
+  overflow: hidden;
+}
+canvas {
+  display: block;
+}
+#hud {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  color: #00aaff;
+  font-family: monospace;
+  font-size: 18px;
+}
+</style>
+</head>
+<body>
+
+<div id="hud">0/5</div>
+<canvas id="c"></canvas>
+
+<script>
+const c = document.getElementById("c");
+const ctx = c.getContext("2d");
+c.width = innerWidth;
+c.height = innerHeight;
+
+let player = { x: c.width/2, y: c.height/2, s: 20 };
+
+document.addEventListener("touchstart", () => {
+  player.y -= 20;
+});
+
+function loop() {
+  ctx.fillStyle = "#001100";
+  ctx.fillRect(0,0,c.width,c.height);
+
+  ctx.fillStyle = "#555";
+  ctx.fillRect(player.x - 10, player.y - 10, player.s, player.s);
+
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+
+</body>
+</html>
